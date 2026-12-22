@@ -16,6 +16,8 @@ pub enum AcpPreset {
     QwenCode,
     GeminiCli,
     QoderCli,
+    /// THOX ThoxBare through its ACP adapter. Run and send stay separate approvals.
+    ThoxBare,
 }
 
 impl AcpPreset {
@@ -26,6 +28,7 @@ impl AcpPreset {
             "qwen" => Some(Self::QwenCode),
             "gemini" => Some(Self::GeminiCli),
             "qodercli" => Some(Self::QoderCli),
+            "thoxbare-acp" => Some(Self::ThoxBare),
             _ => None,
         }
     }
@@ -43,6 +46,7 @@ impl AcpPreset {
             Self::QwenCode => ("qwen", vec!["--acp".into()]),
             Self::GeminiCli => ("gemini", vec!["--acp".into()]),
             Self::QoderCli => ("qodercli", vec!["--acp".into()]),
+            Self::ThoxBare => ("thoxbare-acp", vec![]),
         };
         UplinkConfig {
             enabled: false,

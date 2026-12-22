@@ -46,6 +46,7 @@ impl Preset {
             "qwen",
             "gemini",
             "qodercli",
+            "thoxbare-acp",
         ] {
             let bin = format!("{name}{}", std::env::consts::EXE_SUFFIX);
             if let Some(file) = std::env::split_paths(&path)
