@@ -25,7 +25,8 @@ Policy: THOX-REPO-001 v1.0
 - Build command: `cargo build --release`.
 
 ## Blockers and open questions
-- No desktop run with a physical click has been recorded.
+- A daemon session on a virtual X11 display reached the Run card (2026-12-22). Injected XTest input was ignored by the card, as designed. No session with a person clicking has been recorded.
+- Decisions taken on the recommended option, open to reversal: the console and binary keep the DeskDive name; the companion figure stays as upstream's optional, non-default HUD style; button labels stay host-controlled.
 - `recording::linux::tests::xvfb_short_clips_keep_their_duration` failed intermittently in the build container, also on the upstream commit. `gemini_live_reports_dns_failure_without_private_details` fails behind an outbound proxy.
 - macOS and Windows not built or run here.
 

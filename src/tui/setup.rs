@@ -266,7 +266,7 @@ impl Wizard {
                 .and_then(|s| s.to_str())
                 .ok_or_else(|| io::Error::from(io::ErrorKind::InvalidInput))?;
             cfg.uplinks.insert(
-                name.into(),
+                crate::daemon::acp::AcpPreset::uplink_name(name).into(),
                 UplinkConfig {
                     enabled: true,
                     kind: UplinkKind::Acp,

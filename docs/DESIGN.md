@@ -29,4 +29,5 @@ ThoxBareDive applies the THOX Experience Fabric (TXF 5.1) tokens to the DeskDive
 - Console screens come from the real `deskdive ui` in a virtual terminal. The console uses the terminal's own colours by default, so the colours shown are an example.
 - Secondary text, control surface and the light-palette warning colour are choices made here. TXF does not publish them for this surface.
 - Not reviewed on a physical display, in light surroundings, or for colour-vision deficiency. Green and amber are also separated by shape (dot and bars).
-- The companion figure, the tray icon shape and the product name in the console are upstream's. Whether to keep them is open.
+- The uplink is saved and shown as ThoxBare. The console and binary keep the DeskDive name so upstream merges stay small. The companion figure is upstream's optional, non-default HUD style and is kept. Deny and Allow once are the host's fixed labels, because agent-supplied button text is untrusted. These are recommended defaults and can be reversed.
+- `previews/desktop-run-card.png` is a capture of a real daemon session on a virtual X11 display with no other windows.

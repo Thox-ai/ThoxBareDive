@@ -464,6 +464,8 @@ rpc(id=again["id"],result={"stopReason":"end_turn"})
 
     #[test]
     fn presets_are_opt_in_and_commands_are_validated_before_launch() {
+        assert_eq!(AcpPreset::uplink_name("thoxbare-acp"), "ThoxBare");
+        assert_eq!(AcpPreset::uplink_name("codex-acp"), "codex-acp");
         for (preset, executable, argv) in [
             (AcpPreset::Codex, "codex-acp", vec![]),
             (AcpPreset::ClaudeCode, "claude-agent-acp", vec![]),

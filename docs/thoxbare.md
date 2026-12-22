@@ -1,6 +1,6 @@
 # ThoxBare uplink
 
-ThoxBareDive is the THOX.ai build of DeskDive. It adds a preset for ThoxBare, the THOX reviewed coding agent, as a local ACP uplink. ThoxBare and its adapter are distributed separately by THOX.ai. Upstream DeskDive v0.4.2 can use the same adapter through a hand-written `[uplinks.thoxbare]` entry. The preset only adds detection in the setup wizard and `deskdive uplink list`.
+ThoxBareDive is the THOX.ai build of DeskDive. It adds a preset for ThoxBare, the THOX reviewed coding agent, as a local ACP uplink. ThoxBare and its adapter are distributed separately by THOX.ai. Upstream DeskDive v0.4.2 can use the same adapter through a hand-written `[uplinks.ThoxBare]` entry. The preset only adds detection in the setup wizard and `deskdive uplink list`.
 
 ## Set up
 
@@ -11,14 +11,14 @@ ThoxBareDive is the THOX.ai build of DeskDive. It adds a preset for ThoxBare, th
 5. Run `deskdive ui`, pick the detected `thoxbare-acp` entry in step 2, or add it by hand:
 
 ```toml
-[uplinks.thoxbare]
+[uplinks.ThoxBare]
 enabled = true
 kind = "acp"
 executable = "thoxbare-acp"
 argv = []
 ```
 
-6. Send a job with `deskdive uplink prompt`.
+6. Send a job with `deskdive uplink prompt ThoxBare "<task>"`. The card header then reads `ACP ThoxBare`.
 
 ## What you see
 
@@ -32,7 +32,11 @@ Each step raises two cards, one after the other:
 
 ![Send card](previews/card-send.png)
 
-These are frames from the real renderer and console, not photographs of a desktop. See [DESIGN.md](DESIGN.md).
+These are frames from the real renderer and console. A capture of a whole session on a virtual X11 display:
+
+![Run card from a real daemon session on a virtual display](previews/desktop-run-card.png)
+
+See [DESIGN.md](DESIGN.md).
 
 ## What you approve
 
@@ -41,4 +45,4 @@ ThoxBare raises two Confirm cards per step. `Run: <command>` appears before anyt
 ## Limits
 
 - The card shows at most 256 characters, so long or multi-line commands are refused by the adapter.
-- `tests/daemon_suite.rs` drives the real adapter through DeskDive's ACP client when `THOXBARE_ACP_SCRIPT` and `THOXBARE_ACP_TEST_CLIENT` are set. No run on a real desktop with a physical click has been recorded yet.
+- `tests/daemon_suite.rs` drives the real adapter through DeskDive's ACP client when `THOXBARE_ACP_SCRIPT` and `THOXBARE_ACP_TEST_CLIENT` are set. A full session ran on a virtual X11 display: daemon, uplink prompt, the real adapter and the card on screen. An injected pointer click did not approve the card and nothing ran, which is the gate working as designed. No session with a person clicking has been recorded yet.

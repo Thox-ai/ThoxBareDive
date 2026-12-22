@@ -33,6 +33,15 @@ impl AcpPreset {
         }
     }
 
+    /// The name an uplink is saved under and shown with on its approval card.
+    /// ThoxBare uses its product name; other presets keep their binary name.
+    pub fn uplink_name(binary: &str) -> &str {
+        match Self::from_binary_name(binary) {
+            Some(Self::ThoxBare) => "ThoxBare",
+            _ => binary,
+        }
+    }
+
     pub fn argv_for_binary(name: &str) -> Vec<String> {
         Self::from_binary_name(name)
             .map(|preset| preset.config().argv)
