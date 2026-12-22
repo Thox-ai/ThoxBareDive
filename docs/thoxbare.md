@@ -20,6 +20,20 @@ argv = []
 
 6. Send a job with `deskdive uplink prompt`.
 
+## What you see
+
+The setup console finds the adapter on `PATH`:
+
+![Setup, step 2, with the ThoxBare uplink detected](previews/console-setup-2-thoxbare-detected.png)
+
+Each step raises two cards, one after the other:
+
+![Run card](previews/card-run.png)
+
+![Send card](previews/card-send.png)
+
+These are frames from the real renderer and console, not photographs of a desktop. See [DESIGN.md](DESIGN.md).
+
 ## What you approve
 
 ThoxBare raises two Confirm cards per step. `Run: <command>` appears before anything executes. `Send: <result>` appears before the result goes back to the model. Only a physical click approves either. A command that does not fit on the card in full is refused. On the THOX gateway route a result that does not fit is withheld.

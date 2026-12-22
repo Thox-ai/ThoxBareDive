@@ -1,3 +1,22 @@
+# ThoxBareDive
+
+![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue) ![Last commit](https://img.shields.io/github/last-commit/Thox-ai/ThoxBareDive) ![THOX.ai](https://img.shields.io/badge/THOX.ai-05A451)
+
+ThoxBareDive is the THOX.ai build of [DeskDive](https://github.com/lymvista/DeskDive) v0.4.2, a native Rust desktop-control agent. It adds a local uplink preset for ThoxBare, the THOX reviewed coding agent, and applies the THOX design tokens to the HUD. Status: engineering preview, not validated on a physical desktop.
+
+![HUD cards, pill states and companion](docs/previews/hud-overview.png)
+
+- Quick start: build with `cargo build --release`, then follow [docs/thoxbare.md](docs/thoxbare.md).
+- Layout: `src/daemon/acp.rs` (uplink presets), `src/overlay/` (HUD), `tests/preview_capture.rs` (preview frames).
+- Docs: [ThoxBare uplink](docs/thoxbare.md), [design notes](docs/DESIGN.md), upstream guides under [docs/](docs/).
+- Releases: none yet.
+- Agents: [.agents/HANDOFF.md](.agents/HANDOFF.md).
+- License: MIT or Apache-2.0, as upstream. See [NOTICE](NOTICE) and [NOTICE.md](NOTICE.md).
+
+The upstream README follows unchanged.
+
+---
+
 <div align="center">
 
 <picture>
